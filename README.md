@@ -1,64 +1,323 @@
-CampusFix 🎓
-CampusFix is a web app for reporting campus maintenance problems. The goal is for a student to report a broken fan in a classroom, see the report in My Reports, and follow its progress until the maintenance team resolves it.
-🚧 Under development
-The student dashboard and report pages are still being connected. Use fictional data for testing. The full reporting workflow is not ready for real complaints.
+# CampusFix 🎓
 
-Render deployment · Report a bug · MIT license
-Project status
-Area	What the current code supports	What still needs work
-Student accounts	Login and logout handlers, MongoDB sessions, and a profile page	Add password hashing before using real accounts
-Dashboard	A dashboard template and some complaint counts	Render the dashboard after login and supply all category counts
-Report an issue	A form template and a submission handler that saves a report as Pending	Connect the form to GET /report and test submission from the browser
-My Reports	A template for the report list and totals	Add GET /my-reports and load only the signed-in student's reports
-Staff review	New reports start as Pending	Build a staff view for updating reports to In Progress or Resolved
-Run locally
-You need Node.js 24.x, npm, Git, and a separate MongoDB test database. You can use a local MongoDB server or MongoDB Atlas.
-1. Clone and install
+### A Campus Issue Reporting and Management System
+
+CampusFix is an open-source web application designed to simplify campus issue reporting and management. It aims to provide students with a centralized platform to report campus-related problems, track complaints, and communicate with campus administration.
+
+> 🚧 **Project Status: Under Development**
+>
+> CampusFix is currently under active development. Some features are incomplete, and improvements are ongoing. Please use fictional data for testing.
+
+🌐 [Live Deployment](https://campusfix-v7yl.onrender.com)
+
+---
+
+## 🎯 Project Objectives
+
+- Simplify campus issue reporting.
+- Improve communication between students and administration.
+- Provide transparent complaint tracking.
+- Reduce manual complaint management.
+- Create a centralized campus maintenance platform.
+
+---
+
+## 🚀 Features
+
+| Feature | Status |
+|---------|--------|
+| Student Login and Logout | 🟡 Implemented, testing pending |
+| MongoDB Integration | 🟢 Implemented |
+| Session Management | 🟢 Implemented |
+| Student Profile | 🟡 Testing pending |
+| Student Dashboard | 🟡 In Progress |
+| Issue Submission | 🟡 In Progress |
+| My Reports | 🟡 In Progress |
+| Complaint Tracking | 🟡 In Progress |
+| Admin Dashboard | 🔴 Planned |
+| Password Hashing | 🔴 Planned |
+| Image Upload | 🔴 Planned |
+| Email Notifications | 🔴 Planned |
+| Reports and Analytics | 🔴 Planned |
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| HTML5 | Page Structure |
+| CSS3 | Styling and Layout |
+| JavaScript | Application Logic |
+| Node.js | JavaScript Runtime |
+| Express.js | Backend Framework |
+| MongoDB Atlas | Database |
+| EJS | Server-Side Templating |
+| Express Session | Session Management |
+| Connect Mongo | Session Storage |
+| Git & GitHub | Version Control |
+| Render | Deployment |
+
+---
+
+## 📁 Project Structure
+
+```text
+CampusFix/
+├── api/
+├── public/
+├── views/
+├── app.js
+├── server.js
+├── test-db.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js 24.x
+- npm
+- MongoDB or MongoDB Atlas
+- Git
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/divyansh-bhardwaj-01/CampusFix.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd CampusFix
-npm ci
-2. Configure the environment
-Create a file named .env next to server.js. This example assumes MongoDB is running on your computer.
-MONGODB_URI=mongodb://127.0.0.1:27017/college
-SESSION_SECRET=replace_with_a_random_value
-NODE_ENV=development
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the root directory.
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+SESSION_SECRET=your_random_session_secret
 PORT=5300
-For Atlas, replace MONGODB_URI with your test cluster's connection string. The app uses the college database. Keep .env private.
+NODE_ENV=development
+```
 
-Generate a session secret in your terminal and paste the output into SESSION_SECRET.
-node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-3. Start the server
+Replace the placeholder values with your own configuration.
+
+> Never upload your `.env` file or private credentials to GitHub.
+
+### 5. Start the Server
+
+```bash
+npm start
+```
+
+For development mode:
+
+```bash
 npm run dev
-Open http://localhost:5300. You should see the student login form. Use npm start to run the server without automatic restarts.
-4. Try a local test account
-The login form expects an existing record in college.students. In MongoDB Compass, connect to your test database, open or create the students collection in college, and insert this fictional document. Let MongoDB generate the _id.
-{
-  "fullName": "Demo Student",
-  "email": "student@example.com",
-  "password": "local-demo-only",
-  "course": "B.Tech",
-  "year": "2"
-}
-Use the email and password above only on your local test instance. The current login handler compares the submitted password directly with the stored value. Never reuse a real password.
+```
 
-Known issue after login: A successful login redirects to /dashboard. That route currently tries to render my-reports without defining the report list and totals, so the next page can return a server error. The dashboard template is views/index.ejs.
-How the project fits together
-File or folder	Purpose
-[server.js](server.js)	Starts the Node.js server
-[app.js](app.js)	Defines Express routes, MongoDB queries, and session handling
-[](views/)	EJS templates for the dashboard, profile, and report pages
-[](public/)	Login and confirmation pages, styles, and browser assets
-[package.json](package.json)	Dependencies, Node.js version, and start commands
-The college database uses students for accounts, issues for complaints, and sessions for login sessions.
-Next milestone
-A student should be able to complete this entire test in a browser.
-- [ ] Sign in and see the dashboard with the correct category counts.
-- [ ] Report a broken fan in Room 204 and receive a confirmation.
-- [ ] Open My Reports and see the new complaint marked Pending.
-- [ ] Sign out, then sign in with a second test account and confirm that the first student's complaint stays private.
-Contributing
-Open an issue with the steps to reproduce the problem, what you expected, and what happened. Remove personal information from screenshots.
+### 6. Open in Browser
 
-For a code change, fork the repository, create a branch, and open a pull request describing the change and how you tested it.
-Maintainer and license
-Maintained by Divyansh Bhardwaj. Released under the MIT License.
+```text
+http://localhost:5300
+```
+
+An existing student record in the test database is required to log in.
+
+---
+
+## 🗄️ Database Structure
+
+CampusFix uses MongoDB for data storage.
+
+**Database Name:** `college`
+
+| Collection | Description |
+|------------|-------------|
+| students | Student account information |
+| issues | Submitted campus complaints |
+| sessions | User session information |
+
+---
+
+## 🔄 Proposed Application Workflow
+
+```mermaid
+flowchart TD
+    A[Student Login] --> B[Student Dashboard]
+    B --> C[Report an Issue]
+    C --> D[Store Issue in MongoDB]
+    D --> E[Pending]
+    E --> F[Admin Review]
+    F --> G[In Progress]
+    G --> H[Resolved]
+    H --> I[Student Feedback]
+```
+
+---
+
+## 🚧 Current Limitations
+
+- Dashboard integration is incomplete.
+- Some reporting routes are under development.
+- Complaint status management is pending.
+- Password hashing is yet to be implemented.
+- Administrative features are under development.
+- End-to-end testing is pending.
+
+The application is currently intended for development
+and testing purposes only.
+
+---
+
+## 🗺️ Development Roadmap
+
+### Phase 1 — Foundation
+
+- [x] Project initialization
+- [x] Frontend design
+- [x] Express server setup
+- [x] MongoDB integration
+- [x] Session management setup
+- [x] MIT License
+- [x] Initial deployment
+
+### Phase 2 — Core Functionality
+
+- [ ] Complete student dashboard integration
+- [ ] Complete issue submission workflow
+- [ ] Implement student-specific reports
+- [ ] Implement complaint tracking
+- [ ] Add server-side input validation
+- [ ] Implement password hashing
+
+### Phase 3 — Administration
+
+- [ ] Admin authentication
+- [ ] Admin dashboard
+- [ ] Complaint assignment
+- [ ] Complaint status management
+- [ ] User management
+
+### Phase 4 — Advanced Features
+
+- [ ] Image uploads
+- [ ] Email notifications
+- [ ] Search and filtering
+- [ ] Analytics dashboard
+- [ ] Student feedback system
+- [ ] Automated testing
+- [ ] Stable release
+
+---
+
+## 🌐 Deployment
+
+CampusFix is deployed using Render for development
+and testing purposes.
+
+🔗 [Visit CampusFix](https://campusfix-v7yl.onrender.com)
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+You can contribute by:
+
+- Reporting bugs
+- Improving documentation
+- Fixing existing issues
+- Suggesting new features
+- Improving the user interface
+- Writing automated tests
+
+### Steps to Contribute
+
+1. Fork the repository.
+2. Clone your fork.
+3. Create a new branch.
+
+```bash
+git checkout -b feature/new-feature
+```
+
+4. Make and test your changes.
+5. Commit your changes.
+
+```bash
+git add .
+git commit -m "Add new feature"
+```
+
+6. Push your changes.
+
+```bash
+git push origin feature/new-feature
+```
+
+7. Open a Pull Request.
+
+---
+
+## 🐛 Report an Issue
+
+If you discover a bug or have a feature suggestion,
+please open an issue with a clear description and
+steps to reproduce it.
+
+[Create an Issue](https://github.com/divyansh-bhardwaj-01/CampusFix/issues)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for more information.
+
+Copyright © 2026 Divyansh Bhardwaj
+
+---
+
+## 👨‍💻 Developer and Maintainer
+
+**Divyansh Bhardwaj**
+
+B.Tech Computer Science and Engineering  
+Specialization in Cloud Computing
+
+- [GitHub Profile](https://github.com/divyansh-bhardwaj-01)
+- [Portfolio](https://divyanshbportfolio.netlify.app/)
+- [LeetCode](https://leetcode.com/u/divyansh_bhardwaj_01/)
+
+---
+
+## ⭐ Support
+
+If you find CampusFix useful, consider giving this
+repository a star.
+
+Your feedback and contributions are appreciated.
+
+---
+
+**CampusFix — A step towards smarter campus management.**
